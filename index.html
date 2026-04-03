@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunday Diner — Clayton, Georgia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F2;--dark:#180800;--red:#B82010;--red-l:#D83030;--brown:#6B3010;--amber:#E8900A;--amber-l:#F8B030;--cream:#FFF0DC;--text:#200800;--muted:#8A6050;--white:#FFFDF8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,248,242,.97);backdrop-filter:blur(14px);border-bottom:3px solid var(--red)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--red)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.83rem;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--red)}
+.nav-btn{background:var(--red);color:white;padding:.65rem 1.8rem;text-decoration:none;font-size:.82rem;font-weight:600;transition:all .25s;box-shadow:0 4px 12px rgba(184,32,16,.3)}
+.nav-btn:hover{background:var(--dark);transform:translateY(-2px)}
+.hero{min-height:100vh;padding-top:72px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-l{background:var(--dark);padding:7rem 4rem 5rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-l::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(184,32,16,.3),transparent 50%),radial-gradient(ellipse at 10% 80%,rgba(232,144,10,.1),transparent 50%)}
+.hero-bg-txt{position:absolute;font-family:'Playfair Display',serif;font-size:16rem;color:rgba(255,255,255,.02);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-style:italic}
+.h-tag{position:relative;display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(232,144,10,.4);color:var(--amber-l);font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:.45rem 1.2rem;border-radius:4px;margin-bottom:2.5rem;width:fit-content;animation:fadeUp .8s ease both}
+.hero h1{position:relative;font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);color:white;line-height:1;margin-bottom:.8rem;animation:fadeUp .8s ease both .1s}
+.hero h1 span{color:var(--amber-l);font-style:italic;display:block}
+.hero-sub{position:relative;font-style:italic;font-size:1.1rem;color:rgba(255,255,255,.45);margin-bottom:1.5rem;animation:fadeUp .8s ease both .2s}
+.hero p{position:relative;font-size:.97rem;color:rgba(255,255,255,.55);line-height:1.9;max-width:420px;margin-bottom:3rem;font-weight:300;animation:fadeUp .8s ease both .3s}
+.hero-btns{position:relative;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease both .4s}
+.btn-a{background:var(--amber);color:var(--dark);padding:1rem 2.5rem;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s;box-shadow:0 8px 24px rgba(232,144,10,.3)}
+.btn-a:hover{background:var(--amber-l);transform:translateY(-3px)}
+.btn-g{border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);padding:1rem 2.5rem;text-decoration:none;font-weight:300;font-size:.9rem;transition:all .3s}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.hero-r{background:var(--cream);padding:4rem 3rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;position:relative}
+.hero-r::before{content:'🍽';font-size:18rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.04;pointer-events:none}
+.sc{position:relative;background:white;padding:1.4rem 2rem;border-bottom:3px solid var(--red);box-shadow:0 4px 14px rgba(0,0,0,.05);transition:all .3s}
+.sc:hover{transform:translateX(4px)}
+.sc-n{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--dark);line-height:1;font-style:italic}
+.sc-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:.2rem}
+.sc-red{background:var(--red);border-bottom-color:transparent}
+.sc-red .sc-n{color:var(--amber-l)}
+.sc-red .sc-l{color:rgba(255,255,255,.4)}
+.strip{background:var(--red);padding:.9rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.si{color:white;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.about{padding:9rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;background:var(--white)}
+.sl{font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:1rem;display:block}
+.sh{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--dark);line-height:1.05;margin-bottom:1.5rem}
+.sh em{color:var(--red);font-style:italic}
+.about p{color:var(--muted);line-height:1.95;margin-bottom:1rem;font-weight:300}
+.feats{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.feat{display:flex;align-items:center;gap.9rem;padding:.9rem 1.2rem;background:var(--cream);border-left:3px solid var(--amber);transition:all .25s;gap:1rem}
+.feat:hover{background:rgba(232,144,10,.06)}
+.fi{font-size:1.2rem;flex-shrink:0}
+.ft{font-weight:600;font-size:.88rem;color:var(--dark)}
+.qcard{background:var(--dark);padding:3rem;position:relative;overflow:hidden}
+.qcard::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 90% 0%,rgba(232,144,10,.1),transparent 50%)}
+.qt{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.2rem;display:block;position:relative}
+.qs{color:var(--amber-l);margin-bottom:.8rem;position:relative}
+.qq{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:1rem;position:relative}
+.qa{color:rgba(255,255,255,.35);font-size:.75rem;position:relative}
+.menu-s{padding:9rem 6rem;background:var(--bg)}
+.m-head{text-align:center;margin-bottom:5rem}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(107,48,16,.1);max-width:700px;margin:0 auto}
+.mi{background:var(--white);padding:1.4rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.mi:hover{background:var(--cream)}
+.mi-n{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--dark)}
+.mi-p{color:var(--red);font-weight:700}
+.reviews{padding:9rem 6rem;background:var(--dark)}
+.rh{text-align:center;margin-bottom:5rem}
+.rh .sh{color:white}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:2.5rem;transition:all .3s}
+.rev:hover{background:rgba(184,32,16,.06);border-color:rgba(232,144,10,.2)}
+.rev-s{color:var(--amber-l);letter-spacing:3px;margin-bottom:1.2rem}
+.rev-t{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:1.8rem;font-size:.97rem}
+.rev-a{display:flex;align-items:center;gap:.8rem}
+.rev-av{width:42px;height:42px;background:var(--red);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.9rem;flex-shrink:0}
+.rev-n{color:white;font-size:.88rem;font-weight:600}
+.rev-l{color:rgba(255,255,255,.3);font-size:.72rem}
+.contact{padding:9rem 6rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:7rem}
+.contact h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--dark);line-height:1;margin-bottom:1rem}
+.contact h2 em{color:var(--red);font-style:italic}
+.contact>div>p{color:var(--muted);line-height:1.9;margin-bottom:2rem;font-weight:300}
+.cl{display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;align-items:center;gap:1rem;background:white;padding:1.3rem 1.8rem;border-left:3px solid transparent;transition:all .25s;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.ci:hover{border-color:var(--amber);transform:translateX(4px)}
+.ci-i{width:44px;height:44px;background:var(--red);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0}
+.ci-l{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.ci-v{color:var(--dark);font-size:.9rem;margin-top:.2rem;font-weight:600}
+.hcard{background:var(--dark);padding:3rem}
+.hcard h3{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--amber-l);margin-bottom:2rem}
+.hr{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.88rem}
+.hr:last-of-type{border:none}
+.hd{color:rgba(255,255,255,.4)}
+.ht{color:var(--amber-l);font-weight:600}
+.hcl{color:rgba(255,255,255,.15)}
+.cb{display:block;text-align:center;background:var(--amber);color:var(--dark);padding:1.1rem;text-decoration:none;font-weight:700;font-size:.9rem;margin-top:2rem;transition:all .3s}
+.cb:hover{background:var(--amber-l);transform:translateY(-2px)}
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 6rem;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:white}
+.fl span{color:var(--amber-l);font-style:normal}
+.fc{color:rgba(255,255,255,.3);font-size:.75rem}
+.fls{display:flex;gap:2rem}
+.fls a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.75rem;transition:color .2s}
+.fls a:hover{color:var(--amber-l)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:960px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-r{display:none}.hero-l{padding:5rem 1.5rem 4rem}.strip{padding:1.5rem}.about,.contact{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}.menu-s,.reviews{padding:5rem 1.5rem}.m-grid,.rg{grid-template-columns:1fr}footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Sunday Diner</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit</a></li>
+  </ul>
+  <a href="tel:17062120412" class="nav-btn">📞 (706) 212-0412</a>
+</nav>
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-bg-txt">Sunday</div>
+    <div class="h-tag">🍽 Clayton, Georgia · Where Every Meal Feels Like Sunday</div>
+    <h1>Sunday<br><span>Diner</span></h1>
+    <p class="hero-sub">Home-style cooking like Grandma used to make.</p>
+    <p>4.7 stars. 1,032 reviews. Clayton's most-loved diner. Real home cooking, generous portions, legendary BBQ and ribs — and staff that make you feel like family.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-a">🍖 See Menu</a>
+      <a href="tel:17062120412" class="btn-g">📞 (706) 212-0412</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="sc"><div class="sc-n">4.7 ⭐</div><div class="sc-l">Google Rating</div></div>
+    <div class="sc"><div class="sc-n">1,032+</div><div class="sc-l">Happy Customers</div></div>
+    <div class="sc"><div class="sc-n">All Day</div><div class="sc-l">Breakfast Served</div></div>
+    <div class="sc sc-red"><div class="sc-n">BBQ &<br>Ribs</div><div class="sc-l">Star of the Show</div></div>
+  </div>
+</section>
+<div class="strip">
+  <div class="si">🍖 Legendary BBQ & Ribs</div>
+  <div class="si">⭐ 4.7 Stars · 1,032 Reviews</div>
+  <div class="si">🥞 All-Day Breakfast</div>
+  <div class="si">🏔️ Clayton, Blue Ridge Georgia</div>
+</div>
+<section class="about" id="about">
+  <div>
+    <span class="sl">Our Story</span>
+    <h2 class="sh">Where Every Meal<br>Feels Like <em>Sunday</em></h2>
+    <p>Locally and family-owned, Sunday Diner is the kind of place you stumble into once and never stop talking about. Home-style food, mountain town hospitality, and a team that treats every customer like they've known them for years.</p>
+    <p>The BBQ has been called the star of the show. The ribs are smoked to perfection. And the pancakes — available all day — have made more than a few anniversaries unforgettable.</p>
+    <div class="feats">
+      <div class="feat"><span class="fi">🍖</span><span class="ft">Legendary BBQ, ribs and smoked pulled pork</span></div>
+      <div class="feat"><span class="fi">🥞</span><span class="ft">All-day breakfast — pancakes, eggs, the works</span></div>
+      <div class="feat"><span class="fi">🏔️</span><span class="ft">Right in the heart of Blue Ridge mountain Clayton</span></div>
+      <div class="feat"><span class="fi">💛</span><span class="ft">Staff so warm they feel like family</span></div>
+    </div>
+  </div>
+  <div class="qcard">
+    <span class="qt">Customer Review · 5 Stars</span>
+    <div class="qs">★★★★★</div>
+    <p class="qq">"One of the best places to eat in Georgia. Home style food and super delicious desserts. Just like mama used to make. BBQ was absolutely the star of the show. Ribs smoked perfectly. A great little mountain diner!"</p>
+    <div class="qa">— Google Review, Clayton GA</div>
+  </div>
+</section>
+<section class="menu-s" id="menu">
+  <div class="m-head">
+    <span class="sl">Our Menu</span>
+    <h2 class="sh" style="text-align:center;font-family:'Playfair Display',serif">Real Food, <em style="color:var(--red)">Real Flavour</em></h2>
+  </div>
+  <div class="m-grid">
+    <div class="mi"><span class="mi-n">BBQ Ribs</span><span class="mi-p">⭐ House Special</span></div>
+    <div class="mi"><span class="mi-n">Pulled Pork</span><span class="mi-p">⭐ Fan Favourite</span></div>
+    <div class="mi"><span class="mi-n">All-Day Pancakes</span><span class="mi-p">🥞 All Day</span></div>
+    <div class="mi"><span class="mi-n">Burger & Fries</span><span class="mi-p">🍔 Classic</span></div>
+    <div class="mi"><span class="mi-n">Country Breakfast</span><span class="mi-p">🍳 Morning</span></div>
+    <div class="mi"><span class="mi-n">Daily Specials</span><span class="mi-p">📋 Ask Inside</span></div>
+  </div>
+</section>
+<section class="reviews" id="reviews">
+  <div class="rh">
+    <span class="sl">What People Say</span>
+    <h2 class="sh">4.7 Stars. <em style="color:var(--amber-l);font-style:italic">1,032 Reviews.</em></h2>
+  </div>
+  <div class="rg">
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"One of the best places to eat in Georgia. Home style food, super delicious desserts and huge variety of meals. These pleasant folks serve up the goods. Do not pass up this excellent opportunity!"</p><div class="rev-a"><div class="rev-av">R</div><div><div class="rev-n">Robert K.</div><div class="rev-l">Georgia · Google Review</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"Just like mama used to make! Food was delicious, fast and served with hospitality. BBQ was absolutely the star of the show. Ribs were smoked perfectly, pulled pork was not dry. Great diner!"</p><div class="rev-a"><div class="rev-av">J</div><div><div class="rev-n">Jessica M.</div><div class="rev-l">Atlanta, GA · Google Review</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"My husband hasn't had breakfast like that since his grandma's! The staff was welcoming and OUTSTANDING. Prices are very fair and food is better than expected. We will be back multiple times!"</p><div class="rev-a"><div class="rev-av">A</div><div><div class="rev-n">Amanda T.</div><div class="rev-l">Blue Ridge · Google Review</div></div></div></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div>
+    <span class="sl">Find Us</span>
+    <h2>Come Eat at<br><em>Sunday Diner</em></h2>
+    <p>On Stave Mill Street in the heart of Clayton, Georgia. Open every day. Walk in anytime — the team is always ready with a warm welcome and an even warmer plate.</p>
+    <div class="cl">
+      <div class="ci"><div class="ci-i">📍</div><div><div class="ci-l">Address</div><div class="ci-v">36 Stave Mill St, Clayton, GA 30525</div></div></div>
+      <div class="ci"><div class="ci-i">📞</div><div><div class="ci-l">Phone</div><div class="ci-v">(706) 212-0412</div></div></div>
+      <div class="ci"><div class="ci-i">📘</div><div><div class="ci-l">Facebook</div><div class="ci-v">Sunday Diner Clayton GA</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hcard">
+      <h3>Opening Hours</h3>
+      <div class="hr"><span class="hd">Mon – Wed, Fri</span><span class="ht">9:00 AM – 7:00 PM</span></div>
+      <div class="hr"><span class="hd">Thursday</span><span class="ht">9:00 AM – 3:00 PM</span></div>
+      <div class="hr"><span class="hd">Saturday – Sunday</span><span class="ht">9:00 AM – 3:00 PM</span></div>
+      <a href="tel:17062120412" class="cb">📞 Call (706) 212-0412</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="fl">Sunday <span>Diner</span></div>
+  <div class="fc">© 2025 Sunday Diner · Clayton, Georgia · All rights reserved.</div>
+  <div class="fls"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
